@@ -438,4 +438,6 @@ Decisions taken during the build that differ from, or add to, the text above.
 - **The mark lives in `ui/`**, because the sign-in page is a module and may not import the shell.
 - **The focus helper takes no argument.** It works for as long as the dialog or drawer is mounted.
 
+- **Pull request #11 (change own password) is merged into this branch.** Its "Change password" entry sits in the new user menu, and the dialog is opened from the shell so it stays open when the mobile drawer closes. Whichever of the two pull requests reaches `main` first, the other no longer conflicts. This replaces the note under Delivery.
+
 Known gap: an "Other income" record highlights "Expenses" in the sidebar, because both kinds of entry share one address.
