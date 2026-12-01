@@ -79,8 +79,8 @@ export function ContactFormPage() {
         }
       />
       {partner && (
-        <div className="no-print border-b border-gray-200 bg-white px-4 py-2">
-          <div className="mx-auto flex max-w-6xl gap-2">
+        <div className="no-print max-w-6xl px-4 pb-4 lg:px-9">
+          <div className="flex flex-wrap gap-2">
             <button className="btn-secondary" disabled={processing} onClick={() => void save({ ...form, active: !form.active })}>
               {partner.active ? __('Archive') : __('Unarchive')}
             </button>

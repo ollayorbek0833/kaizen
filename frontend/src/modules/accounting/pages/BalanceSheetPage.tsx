@@ -40,15 +40,15 @@ export function BalanceSheetPage() {
           </Badge>
         )}
       />
-      <div className="space-y-4 p-4">
-        <div className="card no-print mx-auto flex max-w-4xl flex-wrap items-end gap-3">
+      <div className="space-y-4 px-4 pb-10 lg:px-9">
+        <div className="card no-print flex max-w-4xl flex-wrap items-end gap-3">
           <div>
             <label className="label" htmlFor="bs-as-of">{__('As of')}</label>
             <input id="bs-as-of" type="date" className="input" value={asOf} onChange={(e) => setAsOf(e.target.value)} />
           </div>
           <button type="button" className="btn-secondary" onClick={() => setAsOf(today())}>{__('Today')}</button>
         </div>
-        {error && <p className="no-print mx-auto max-w-4xl text-red-600">{error}</p>}
+        {error && <p className="no-print max-w-4xl text-red-600">{error}</p>}
         <ReportSheet title={__('Balance sheet')} subtitle={data ? __('As of :date').replace(':date', date(data.asOf)) : __('Loading…')} loading={loading}>
           {data && (
             <>

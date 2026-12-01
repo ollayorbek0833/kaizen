@@ -30,9 +30,9 @@ export function ProfitLossPage() {
           sheets: [statementSheet(__('Profit and loss'), sections, data ? [{ label: __('Net profit'), amount: data.netProfit }] : [])],
         })}
       />
-      <div className="space-y-4 p-4">
+      <div className="space-y-4 px-4 pb-10 lg:px-9">
         <DateRangeFilter value={range} onChange={setRange} />
-        {error && <p className="no-print mx-auto max-w-4xl text-red-600">{error}</p>}
+        {error && <p className="no-print max-w-4xl text-red-600">{error}</p>}
         <ReportSheet
           title={__('Profit and loss')}
           subtitle={data ? __('From :from to :to').replace(':from', date(data.from)).replace(':to', date(data.to)) : __('Loading…')}

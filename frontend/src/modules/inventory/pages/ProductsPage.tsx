@@ -60,7 +60,7 @@ export function ProductsPage() {
         view={{ mode, onChange: setMode }}
       />
       {lowCount > 0 && !search.active.includes('low') && (
-        <div className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-800" role="status">
+        <div className="mx-4 mb-4 flex items-center gap-2 rounded-lg bg-warn-bg px-4 py-2.5 text-sm font-medium text-warn lg:mx-9" role="status">
           <TriangleAlert className="h-4 w-4" />
           {(lowCount === 1 ? __('1 product is below its minimum quantity.') : __(':count products are below their minimum quantity.')).replace(':count', String(lowCount))}
           <button className="btn-link" onClick={() => search.toggle('low')}>{__('Show them')}</button>

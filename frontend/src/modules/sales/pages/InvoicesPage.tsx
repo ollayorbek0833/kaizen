@@ -12,14 +12,14 @@ import { ListView, type Column } from '../../../ui/ListView';
 import { useSearch } from '../../../ui/search';
 import { salesApi } from '../api';
 import { STATUS } from '../labels';
-import { isOverdue } from '../overdue';
+import { isOverdue, lateLabel } from '../overdue';
 import { PaymentProgress, type Invoice } from '../types';
 
 const COLUMNS: readonly Column<Invoice>[] = [
   { key: 'number', label: __('Number'), render: (i) => <span className="font-medium">{i.number}</span>, sortValue: (i) => i.number },
   { key: 'customer', label: __('Customer'), render: (i) => i.customerName, sortValue: (i) => i.customerName },
   { key: 'date', label: __('Invoice date'), render: (i) => date(i.invoiceDate), sortValue: (i) => i.invoiceDate },
-  { key: 'dueDate', label: __('Due date'), render: (i) => date(i.dueDate), sortValue: (i) => i.dueDate },
+  { key: 'dueDate', label: __('Due date'), render: (i) => <span className={isOverdue(i) ? 'font-semibold text-red-600' : ''}>{date(i.dueDate)}</span>, sortValue: (i) => i.dueDate },
   { key: 'by', label: __('Salesperson'), render: (i) => i.createdBy, className: 'text-gray-500' },
   { key: 'total', label: __('Total'), align: 'right', render: (i) => money(i.total), sortValue: (i) => i.total, sum: (i) => i.total, formatSum: money },
   { key: 'due', label: __('Amount due'), align: 'right', render: (i) => money(i.outstanding), sortValue: (i) => i.outstanding, sum: (i) => i.outstanding, formatSum: money },
@@ -29,7 +29,7 @@ const COLUMNS: readonly Column<Invoice>[] = [
     render: (i) => (
       <span className="inline-flex gap-1">
         <Badge tone={STATUS[i.status].tone}>{STATUS[i.status].label}</Badge>
-        {isOverdue(i) && <Badge tone="red">{__('Overdue')}</Badge>}
+        {isOverdue(i) && <Badge tone="red">{lateLabel(i)}</Badge>}
       </span>
     ),
     exportValue: (i) => (isOverdue(i) ? `${STATUS[i.status].label}, ${__('Overdue').toLowerCase()}` : STATUS[i.status].label),
@@ -57,6 +57,8 @@ export function InvoicesPage() {
   });
 
   const create = () => navigate(route('sales.invoices.new'));
+  const owed = invoices.reduce((sum, i) => sum + i.outstanding, 0);
+  const late = invoices.filter(isOverdue).reduce((sum, i) => sum + i.outstanding, 0);
 
   return (
     <>
@@ -65,6 +67,19 @@ export function InvoicesPage() {
         exportData={() => ({ fileName: `invoices_${today()}`, sheets: [listSheet(__('Invoices'), COLUMNS, search.results)] })}
         actions={<button className="btn" onClick={create}><Plus className="h-4 w-4" />{__('New')}</button>}
         search={search}
+        summary={
+          owed > 0 && (
+            <>
+              <span className="font-semibold text-gray-900">{money(owed)}</span> {__('still to collect')}
+              {late > 0 && (
+                <>
+                  , {__('of which')} <span className="font-semibold text-red-600">{money(late)}</span> {__('is overdue')}
+                </>
+              )}
+              .
+            </>
+          )
+        }
       />
       <ListView
         rows={search.results}

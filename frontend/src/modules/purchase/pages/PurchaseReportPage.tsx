@@ -60,7 +60,7 @@ export function PurchaseReportPage() {
           ],
         })}
       />
-      <div className="mx-auto max-w-7xl space-y-4 p-4">
+      <div className="max-w-7xl space-y-4 px-4 pb-10 lg:px-9">
         <div className="card grid gap-3 sm:grid-cols-4">
           <div>
             <label className="label" htmlFor="p-from">{__('Received from')}</label>
