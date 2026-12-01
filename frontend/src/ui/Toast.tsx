@@ -20,9 +20,9 @@ interface ToastApi {
 
 const ToastContext = createContext<ToastApi | null>(null);
 
-const TONE: Record<Tone, { icon: ReactNode; className: string }> = {
-  success: { icon: <CircleCheck className="h-5 w-5 text-emerald-600" />, className: 'border-l-emerald-500' },
-  danger: { icon: <CircleAlert className="h-5 w-5 text-red-600" />, className: 'border-l-red-500' },
+const TONE: Record<Tone, { icon: ReactNode }> = {
+  success: { icon: <CircleCheck className="h-5 w-5 shrink-0 text-ok" aria-hidden="true" /> },
+  danger: { icon: <CircleAlert className="h-5 w-5 shrink-0 text-red-600" aria-hidden="true" /> },
 };
 
 let nextId = 1;
@@ -63,12 +63,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <div className="no-print pointer-events-none fixed top-14 right-4 z-50 flex w-80 flex-col gap-2" aria-live="polite">
+      <div className="no-print pointer-events-none fixed top-4 right-4 z-50 flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2" aria-live="polite">
         {toasts.map((t) => (
-          <div key={t.id} role={t.tone === 'danger' ? 'alert' : 'status'} className={`pointer-events-auto flex items-start gap-2 rounded border border-l-4 border-gray-200 bg-white p-3 shadow-lg ${TONE[t.tone].className}`}>
+          <div key={t.id} role={t.tone === 'danger' ? 'alert' : 'status'} className="pointer-events-auto flex items-start gap-2.5 rounded-lg border border-gray-300 bg-white p-3.5 shadow-lg">
             {TONE[t.tone].icon}
-            <p className="flex-1 text-sm">{t.message}</p>
-            <button className="text-gray-400 hover:text-gray-700" onClick={() => dismiss(t.id)} aria-label={__('Dismiss')}>
+            <p className="flex-1 text-sm font-medium">{t.message}</p>
+            <button className="rounded text-gray-500 hover:text-gray-900" onClick={() => dismiss(t.id)} aria-label={__('Dismiss')}>
               <X className="h-4 w-4" />
             </button>
           </div>
