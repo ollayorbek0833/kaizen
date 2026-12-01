@@ -1,7 +1,8 @@
 import { BookOpenCheck, Boxes, ContactRound, Settings, ShoppingCart, TrendingUp, Users, Wallet, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { matchPath } from 'react-router-dom';
 import { __ } from '../lib/i18n';
-import type { RouteName } from '../lib/routes';
+import { routePattern, type RouteName } from '../lib/routes';
 import { AccountingDashboardPage } from '../modules/accounting/pages/AccountingDashboardPage';
 import { AccountsPage } from '../modules/accounting/pages/AccountsPage';
 import { BalanceSheetPage } from '../modules/accounting/pages/BalanceSheetPage';
@@ -70,7 +71,6 @@ export interface AppDefinition {
   label: string;
   description: string;
   icon: LucideIcon;
-  color: string;
   roles: readonly UserRole[];
   menus: readonly MenuItem[];
   /** The first route is the app's landing page. */
@@ -86,7 +86,6 @@ export const APPS: readonly AppDefinition[] = [
     label: __('Sales'),
     description: __('Invoices, credit notes, payments and customers'),
     icon: TrendingUp,
-    color: 'bg-gradient-to-br from-emerald-500 to-teal-700',
     roles: EVERYONE,
     menus: [
       {
@@ -122,7 +121,6 @@ export const APPS: readonly AppDefinition[] = [
     label: __('Purchase'),
     description: __('Purchase orders, receipts, vendor payments and returns'),
     icon: ShoppingCart,
-    color: 'bg-gradient-to-br from-rose-500 to-pink-700',
     roles: EVERYONE,
     menus: [
       {
@@ -151,7 +149,6 @@ export const APPS: readonly AppDefinition[] = [
     label: __('Expenses'),
     description: __('Running costs, other income and their categories'),
     icon: Wallet,
-    color: 'bg-gradient-to-br from-lime-500 to-green-700',
     roles: EVERYONE,
     menus: [
       { label: __('Expenses'), name: 'expenses.expenses' },
@@ -172,7 +169,6 @@ export const APPS: readonly AppDefinition[] = [
     label: __('Employees'),
     description: __('Staff records, salaries, advances and statements'),
     icon: Users,
-    color: 'bg-gradient-to-br from-cyan-500 to-indigo-700',
     roles: EVERYONE,
     menus: [{ label: __('Employees'), name: 'employees.index' }],
     routes: [
@@ -186,7 +182,6 @@ export const APPS: readonly AppDefinition[] = [
     label: __('Accounting'),
     description: __('Journal entries, ledgers and reports'),
     icon: BookOpenCheck,
-    color: 'bg-gradient-to-br from-violet-500 to-[#714b67]',
     roles: EVERYONE,
     menus: [
       { label: __('Dashboard'), name: 'accounting.dashboard' },
@@ -230,7 +225,6 @@ export const APPS: readonly AppDefinition[] = [
     label: __('Inventory'),
     description: __('Products, stock levels and moves'),
     icon: Boxes,
-    color: 'bg-gradient-to-br from-amber-400 to-orange-600',
     roles: EVERYONE,
     menus: [
       { label: __('Products'), name: 'inventory.products' },
@@ -248,7 +242,6 @@ export const APPS: readonly AppDefinition[] = [
     label: __('Contacts'),
     description: __('Customers and suppliers directory'),
     icon: ContactRound,
-    color: 'bg-gradient-to-br from-sky-500 to-blue-700',
     roles: EVERYONE,
     menus: [{ label: __('Contacts'), name: 'partners.index' }],
     routes: [
@@ -262,7 +255,6 @@ export const APPS: readonly AppDefinition[] = [
     label: __('Settings'),
     description: __('Users, access rights and audit log'),
     icon: Settings,
-    color: 'bg-gradient-to-br from-slate-500 to-slate-700',
     roles: [UserRole.CEO],
     menus: [
       { label: __('Users'), name: 'users.index' },
@@ -274,3 +266,7 @@ export const APPS: readonly AppDefinition[] = [
     ],
   },
 ];
+
+/** The app a page address belongs to, if any. */
+export const findApp = (pathname: string): AppDefinition | undefined =>
+  APPS.find((app) => app.routes.some((r) => matchPath({ path: routePattern(r.name), end: true }, pathname)));
