@@ -10,6 +10,22 @@ Story IDs (ACC-1, SAL-2, ...) refer to `ERP_Requirements_Team_Kaizen.pdf`.
 
 ## [Unreleased]
 
+### Added
+
+- Home dashboard as the first screen after login: cash and bank, what customers owe split by age, what is owed to vendors, revenue against expenses for six months, and a list of what needs attention (overdue invoices, low stock, purchase orders waiting for receipt, whether the books balance).
+- Filters on every list are shown as buttons with counts, with "All" to clear them.
+- A list can be opened with filters already switched on through the address, for example `/sales/invoices?filter=overdue`. Home uses this for its links.
+- Lists can be used with the keyboard: rows open with Enter, and sort headers and group rows are buttons. Dialogs keep focus inside while open and return it on close.
+- Automated frontend tests (Vitest), run in CI.
+
+### Changed
+
+- New look across the whole app, called Ledger: a green palette, the Onest typeface (bundled with the app, no external font request), striped lists and a double rule above totals.
+- Navigation moved from the top bar and app launcher to a sidebar. On small screens it opens as a drawer.
+- Sign-in page redesigned.
+- Overdue invoices show how many days late they are instead of "Overdue". "Not paid" is no longer shown in red; red is kept for late and negative amounts.
+- The invoice list shows how much is still to collect and how much of it is overdue.
+
 ## [1.3.0] - 2026-11-30
 
 ### Added
