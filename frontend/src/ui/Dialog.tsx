@@ -33,7 +33,7 @@ export function Dialog({ title, onClose, onSubmit, submitLabel = __('Confirm'), 
 
   return (
     <div className="no-print fixed inset-0 z-40 flex items-start justify-center overflow-y-auto bg-gray-950/45 p-4 pt-16" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <form ref={ref} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} onSubmit={submit} className={`w-full ${SIZE[size]} rounded-xl bg-white shadow-xl outline-none`}>
+      <form ref={ref} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} onSubmit={submit} className={`on-light w-full ${SIZE[size]} rounded-xl bg-white text-gray-900 shadow-xl outline-none`}>
         <header className="flex items-center justify-between border-b border-gray-200 py-3.5 pr-4 pl-6">
           <h2 id={titleId} className="text-lg font-bold tracking-[-0.01em]">{title}</h2>
           <button type="button" onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900" aria-label={__('Close')}>

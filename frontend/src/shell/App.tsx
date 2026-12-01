@@ -1,8 +1,9 @@
 import { Menu, X } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { __ } from '../lib/i18n';
 import { route, routePattern, type RouteName } from '../lib/routes';
+import { ChangePasswordDialog } from '../modules/identity/ChangePasswordDialog';
 import { LoginPage } from '../modules/identity/pages/LoginPage';
 import { useSession } from '../modules/identity/session';
 import type { UserRole } from '../modules/identity/types';
@@ -17,6 +18,13 @@ function Shell() {
   const { user, loading } = useSession();
   const { pathname } = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Lives here, above the sidebar and the drawer, so it stays open when the drawer that offered it closes.
+  const [changingPassword, setChangingPassword] = useState(false);
+  const closePasswordDialog = useCallback(() => setChangingPassword(false), []);
+  const changePassword = useCallback(() => {
+    setDrawerOpen(false);
+    setChangingPassword(true);
+  }, []);
 
   // Without these a drawer left open would keep the page locked after Back, or after a tablet is turned to landscape.
   useEffect(() => setDrawerOpen(false), [pathname]);
@@ -35,7 +43,7 @@ function Shell() {
   return (
     <div className="min-h-screen lg:flex">
       <aside className="no-print sticky top-0 hidden h-screen w-62 shrink-0 lg:block">
-        <Sidebar />
+        <Sidebar onChangePassword={changePassword} />
       </aside>
       <header className="no-print on-brand sticky top-0 z-20 flex h-13 items-center gap-1 bg-brand px-1.5 text-white lg:hidden">
         <button type="button" onClick={() => setDrawerOpen(true)} aria-expanded={drawerOpen} aria-label={__('Open menu')} className="flex h-10 w-10 items-center justify-center rounded-md hover:bg-white/10">
@@ -43,7 +51,8 @@ function Shell() {
         </button>
         <span className="min-w-0 flex-1 truncate text-base font-semibold">{currentApp?.label ?? __('Kaizen')}</span>
       </header>
-      {drawerOpen && <Drawer onClose={() => setDrawerOpen(false)} />}
+      {drawerOpen && <Drawer onClose={() => setDrawerOpen(false)} onChangePassword={changePassword} />}
+      {changingPassword && <ChangePasswordDialog onClose={closePasswordDialog} />}
       <main className="min-w-0 flex-1">
         <AppLabelContext.Provider value={currentApp?.label ?? null}>
           <Outlet />
@@ -53,7 +62,7 @@ function Shell() {
   );
 }
 
-function Drawer({ onClose }: { onClose: () => void }) {
+function Drawer({ onClose, onChangePassword }: { onClose: () => void; onChangePassword: () => void }) {
   const ref = useFocusTrap<HTMLDivElement>();
 
   useEffect(() => {
@@ -70,7 +79,7 @@ function Drawer({ onClose }: { onClose: () => void }) {
     <div className="no-print fixed inset-0 z-40 lg:hidden">
       <div className="absolute inset-0 bg-gray-950/50" onClick={onClose} aria-hidden="true" />
       <div ref={ref} role="dialog" aria-modal="true" aria-label={__('Menu')} tabIndex={-1} className="drawer-in on-brand relative h-full w-70 max-w-[85vw] outline-none">
-        <Sidebar onNavigate={onClose} />
+        <Sidebar onNavigate={onClose} onChangePassword={onChangePassword} />
         <button type="button" onClick={onClose} aria-label={__('Close menu')} className="absolute top-5 right-3 flex h-9 w-9 items-center justify-center rounded-md text-white hover:bg-white/10">
           <X className="h-5 w-5" aria-hidden="true" />
         </button>

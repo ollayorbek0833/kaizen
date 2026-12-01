@@ -1,4 +1,4 @@
-import { ChevronsUpDown, LogOut } from 'lucide-react';
+import { ChevronsUpDown, KeyRound, LogOut } from 'lucide-react';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { initials } from '../lib/format';
 import { __ } from '../lib/i18n';
@@ -14,7 +14,7 @@ interface UserAction {
 }
 
 /** The signed-in user at the foot of the sidebar; the menu opens upward. */
-export function UserMenu() {
+export function UserMenu({ onChangePassword }: { onChangePassword: () => void }) {
   const { user, logout } = useSession();
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -23,7 +23,17 @@ export function UserMenu() {
   const name = user.fullName ?? user.username;
 
   // Account actions; a new one is one more entry here.
-  const actions: readonly UserAction[] = [{ key: 'logout', label: __('Log out'), icon: <LogOut className="h-4 w-4" />, onSelect: logout }];
+  const actions: readonly UserAction[] = [
+    { key: 'password', label: __('Change password'), icon: <KeyRound className="h-4 w-4" aria-hidden="true" />, onSelect: onChangePassword },
+    { key: 'logout', label: __('Log out'), icon: <LogOut className="h-4 w-4" aria-hidden="true" />, onSelect: logout },
+  ];
+
+  // Focus goes back to the menu button first, so a dialog the action opens can return it there when it closes.
+  const select = (action: UserAction) => {
+    setOpen(false);
+    trigger.current?.focus();
+    action.onSelect();
+  };
 
   return (
     <div ref={ref} className="relative" onKeyDown={(e) => e.key === 'Escape' && trigger.current?.focus()}>
@@ -42,7 +52,7 @@ export function UserMenu() {
             <div className="truncate text-xs text-gray-500">@{user.username}</div>
           </div>
           {actions.map((a) => (
-            <button key={a.key} type="button" onClick={a.onSelect} className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left hover:bg-gray-100">
+            <button key={a.key} type="button" onClick={() => select(a)} className="flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left hover:bg-gray-100">
               {a.icon}
               {a.label}
             </button>

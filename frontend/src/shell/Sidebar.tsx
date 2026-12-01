@@ -80,7 +80,7 @@ function AppEntry({ app, current, role, pathname, onNavigate }: EntryProps) {
 }
 
 /** The app's navigation. `onNavigate` lets the mobile drawer close itself when a link is followed. */
-export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+export function Sidebar({ onNavigate, onChangePassword }: { onNavigate?: () => void; onChangePassword: () => void }) {
   const { user } = useSession();
   const { pathname } = useLocation();
   if (user === null) return null;
@@ -105,7 +105,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
       <div className="flex flex-col gap-0.5 border-t border-white/15 px-3.5 pt-3 pb-4">
         {apps.filter((app) => app.key === PINNED_APP).map(entry)}
-        <UserMenu />
+        <UserMenu onChangePassword={onChangePassword} />
       </div>
     </div>
   );

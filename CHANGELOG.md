@@ -21,10 +21,18 @@ Story IDs (ACC-1, SAL-2, ...) refer to `ERP_Requirements_Team_Kaizen.pdf`.
 ### Changed
 
 - New look across the whole app, called Ledger: a green palette, the Onest typeface (bundled with the app, no external font request), striped lists and a double rule above totals.
-- Navigation moved from the top bar and app launcher to a sidebar. On small screens it opens as a drawer.
+- Navigation moved from the top bar and app launcher to a sidebar. On small screens it opens as a drawer. The user menu, with "Change password" and "Log out", is now at the foot of the sidebar.
 - Sign-in page redesigned.
 - Overdue invoices show how many days late they are instead of "Overdue". "Not paid" is no longer shown in red; red is kept for late and negative amounts.
 - The invoice list shows how much is still to collect and how much of it is overdue.
+
+## [1.4.0] - 2026-11-30
+
+### Added
+
+- Every user can change their own password (ACC-7). "Change password" in the user menu (top right) asks for the current password and the new one twice. Until now only the CEO could set passwords, from the Users page.
+- `PUT /api/auth/password` with `currentPassword` and `newPassword`, for any signed-in user. It returns 204 on success. A wrong current password, a new password shorter than 8 characters, or one equal to the current password is rejected with 400. A 400 is used rather than 401 so that a wrong current password doesn't sign the user out.
+- Each change is recorded in the audit log as "Password changed" under that user. Neither password is stored in the log.
 
 ## [1.3.0] - 2026-11-30
 
@@ -146,7 +154,8 @@ First production release.
 - Architecture tests that enforce module boundaries, and a lint rule that blocks cross-module frontend imports.
 - Requirements document, sprint plan and Jira helper script.
 
-[Unreleased]: https://github.com/ollayorbek0833/kaizen/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/ollayorbek0833/kaizen/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/ollayorbek0833/kaizen/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/ollayorbek0833/kaizen/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ollayorbek0833/kaizen/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/ollayorbek0833/kaizen/compare/v1.1.0...v1.1.1
