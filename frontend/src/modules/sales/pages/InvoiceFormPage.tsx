@@ -23,6 +23,7 @@ const RIBBON: Record<PaymentProgress, { label: string; tone: Tone } | null> = {
   [PaymentProgress.UNPAID]: null,
   [PaymentProgress.PARTIAL]: { label: __('Partial'), tone: 'yellow' },
   [PaymentProgress.PAID]: { label: __('Paid'), tone: 'green' },
+  [PaymentProgress.SETTLED]: { label: __('Settled'), tone: 'green' },
   [PaymentProgress.CREDITED]: { label: __('Credited'), tone: 'gray' },
 };
 

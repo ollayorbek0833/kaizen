@@ -25,7 +25,10 @@ final class PurchasingMapper {
 
     private static PaymentProgress progress(PurchaseOrder o) {
         if (o.billed().signum() == 0) return PaymentProgress.UNPAID;
-        if (o.outstanding().signum() == 0) return o.isFullyReturned() ? PaymentProgress.RETURNED : PaymentProgress.PAID;
+        if (o.outstanding().signum() == 0) {
+            if (o.isFullyReturned()) return PaymentProgress.RETURNED;
+            return o.getReturned().signum() > 0 ? PaymentProgress.SETTLED : PaymentProgress.PAID;
+        }
         return o.getPaid().signum() == 0 ? PaymentProgress.UNPAID : PaymentProgress.PARTIAL;
     }
 

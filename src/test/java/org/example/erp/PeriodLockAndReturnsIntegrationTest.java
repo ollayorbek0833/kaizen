@@ -22,10 +22,13 @@ import org.example.erp.modules.sales.application.actions.IssueCreditNote;
 import org.example.erp.modules.sales.application.actions.IssueInvoice;
 import org.example.erp.modules.sales.application.actions.ListCreditNotes;
 import org.example.erp.modules.sales.application.actions.ListInvoices;
+import org.example.erp.modules.sales.application.actions.RecordPayment;
 import org.example.erp.modules.sales.application.commands.IssueCreditNoteCommand;
 import org.example.erp.modules.sales.application.commands.IssueInvoiceCommand;
+import org.example.erp.modules.sales.application.commands.RecordPaymentCommand;
 import org.example.erp.modules.sales.application.dto.CreditNoteDTO;
 import org.example.erp.modules.sales.application.dto.InvoiceDTO;
+import org.example.erp.modules.sales.application.enums.PaymentChannel;
 import org.example.erp.modules.sales.application.enums.PaymentProgress;
 import org.example.erp.platform.BusinessRuleException;
 import org.junit.jupiter.api.Test;
@@ -59,6 +62,7 @@ class PeriodLockAndReturnsIntegrationTest {
     @Autowired ListInvoices listInvoices;
     @Autowired IssueCreditNote issueCreditNote;
     @Autowired ListCreditNotes listCreditNotes;
+    @Autowired RecordPayment recordPayment;
     @Autowired PostJournalEntry postEntry;
     @Autowired ClosePeriod closePeriod;
     @Autowired ReopenPeriod reopenPeriod;
@@ -148,6 +152,10 @@ class PeriodLockAndReturnsIntegrationTest {
         assertEquals(0, n("-36000").compareTo(balanceOf(after, "1200").subtract(balanceOf(before, "1200"))));
         assertEquals(0, n("30000").compareTo(balanceOf(after, "1300").subtract(balanceOf(before, "1300"))));
         assertEquals(0, n("-30000").compareTo(balanceOf(after, "5000").subtract(balanceOf(before, "5000"))));
+
+        recordPayment.handle(new RecordPaymentCommand(customer.id(), invoice.id(), n("72000"), PaymentChannel.BANK, null, null));
+        assertEquals(PaymentProgress.SETTLED, findInvoice.handle(invoice.id()).status(),
+                "a credit note and payments together settle the invoice without making it paid");
 
         assertThrows(BusinessRuleException.class, () -> issueCreditNote.handle(new IssueCreditNoteCommand(invoice.id(), null, null,
                 List.of(new IssueCreditNoteCommand.Item(sugar.id(), n("40.001"))))));

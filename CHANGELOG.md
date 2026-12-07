@@ -10,6 +10,10 @@ Story IDs (ACC-1, SAL-2, ...) refer to `ERP_Requirements_Team_Kaizen.pdf`.
 
 ## [Unreleased]
 
+### Changed
+
+- Purchase orders and sales invoices settled by a combination of payments and returns/credits now show "Settled" instead of "Paid".
+
 ## [1.3.0] - 2026-11-30
 
 ### Added

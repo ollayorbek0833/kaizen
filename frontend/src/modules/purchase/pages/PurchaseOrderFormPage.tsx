@@ -198,6 +198,7 @@ function ExistingOrder({ id }: { id: number }) {
   const ribbon = order.status === OrderStatus.CANCELLED
     ? <Ribbon tone="gray">{__('Cancelled')}</Ribbon>
     : order.status === OrderStatus.RECEIVED && order.paymentStatus === PaymentProgress.PAID ? <Ribbon tone="green">{__('Paid')}</Ribbon>
+    : order.status === OrderStatus.RECEIVED && order.paymentStatus === PaymentProgress.SETTLED ? <Ribbon tone="green">{__('Settled')}</Ribbon>
     : order.status === OrderStatus.RECEIVED && order.paymentStatus === PaymentProgress.RETURNED ? <Ribbon tone="gray">{__('Returned')}</Ribbon> : undefined;
 
   return (

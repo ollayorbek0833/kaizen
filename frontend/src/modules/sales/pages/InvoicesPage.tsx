@@ -45,6 +45,7 @@ export function InvoicesPage() {
       { key: 'unpaid', group: 'status', label: __('Not paid'), test: (i) => i.status === PaymentProgress.UNPAID },
       { key: 'partial', group: 'status', label: __('Partially paid'), test: (i) => i.status === PaymentProgress.PARTIAL },
       { key: 'paid', group: 'status', label: __('Paid'), test: (i) => i.status === PaymentProgress.PAID },
+      { key: 'settled', group: 'status', label: __('Settled'), test: (i) => i.status === PaymentProgress.SETTLED },
       { key: 'credited', group: 'status', label: __('Credited'), test: (i) => i.status === PaymentProgress.CREDITED },
       { key: 'overdue', group: 'due', label: __('Overdue'), test: isOverdue },
       { key: 'month', group: 'date', label: __('This month'), test: (i) => i.invoiceDate.slice(0, 7) === today().slice(0, 7) },
