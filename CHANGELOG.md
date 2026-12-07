@@ -14,6 +14,14 @@ Story IDs (ACC-1, SAL-2, ...) refer to `ERP_Requirements_Team_Kaizen.pdf`.
 
 - Purchase orders and sales invoices settled by a combination of payments and returns/credits now show "Settled" instead of "Paid".
 
+## [1.4.0] - 2026-11-30
+
+### Added
+
+- Every user can change their own password (ACC-7). "Change password" in the user menu (top right) asks for the current password and the new one twice. Until now only the CEO could set passwords, from the Users page.
+- `PUT /api/auth/password` with `currentPassword` and `newPassword`, for any signed-in user. It returns 204 on success. A wrong current password, a new password shorter than 8 characters, or one equal to the current password is rejected with 400. A 400 is used rather than 401 so that a wrong current password doesn't sign the user out.
+- Each change is recorded in the audit log as "Password changed" under that user. Neither password is stored in the log.
+
 ## [1.3.0] - 2026-11-30
 
 ### Added
