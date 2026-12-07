@@ -10,6 +10,10 @@ Story IDs (ACC-1, SAL-2, ...) refer to `ERP_Requirements_Team_Kaizen.pdf`.
 
 ## [Unreleased]
 
+### Changed
+
+- Purchase orders and sales invoices settled by a combination of payments and returns/credits now show "Settled" instead of "Paid".
+
 ## [1.4.0] - 2026-11-30
 
 ### Added
@@ -138,8 +142,6 @@ First production release.
 - Architecture tests that enforce module boundaries, and a lint rule that blocks cross-module frontend imports.
 - Requirements document, sprint plan and Jira helper script.
 
-[Unreleased]: https://github.com/ollayorbek0833/kaizen/compare/v1.4.0...HEAD
-[1.4.0]: https://github.com/ollayorbek0833/kaizen/compare/v1.3.0...v1.4.0
 [Unreleased]: https://github.com/ollayorbek0833/kaizen/compare/v1.5.0...HEAD
 [1.5.0]: https://github.com/ollayorbek0833/kaizen/compare/v1.4.0...v1.5.0
 [1.3.0]: https://github.com/ollayorbek0833/kaizen/compare/v1.2.0...v1.3.0

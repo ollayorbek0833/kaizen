@@ -1,7 +1,7 @@
 export const OrderStatus = { DRAFT: 'DRAFT', CONFIRMED: 'CONFIRMED', RECEIVED: 'RECEIVED', CANCELLED: 'CANCELLED' } as const;
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 
-export const PaymentProgress = { UNPAID: 'UNPAID', PARTIAL: 'PARTIAL', PAID: 'PAID', RETURNED: 'RETURNED' } as const;
+export const PaymentProgress = { UNPAID: 'UNPAID', PARTIAL: 'PARTIAL', PAID: 'PAID', SETTLED: 'SETTLED', RETURNED: 'RETURNED' } as const;
 export type PaymentProgress = (typeof PaymentProgress)[keyof typeof PaymentProgress];
 
 export const PaymentChannel = { CASH: 'CASH', BANK: 'BANK' } as const;

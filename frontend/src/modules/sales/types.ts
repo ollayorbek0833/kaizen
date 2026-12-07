@@ -1,4 +1,4 @@
-export const PaymentProgress = { UNPAID: 'UNPAID', PARTIAL: 'PARTIAL', PAID: 'PAID', CREDITED: 'CREDITED' } as const;
+export const PaymentProgress = { UNPAID: 'UNPAID', PARTIAL: 'PARTIAL', PAID: 'PAID', SETTLED: 'SETTLED', CREDITED: 'CREDITED' } as const;
 export type PaymentProgress = (typeof PaymentProgress)[keyof typeof PaymentProgress];
 
 export const PaymentChannel = { CASH: 'CASH', BANK: 'BANK' } as const;

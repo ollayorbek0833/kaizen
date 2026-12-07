@@ -132,7 +132,8 @@ class PurchaseReturnsIntegrationTest {
         recordPayment.handle(new RecordSupplierPaymentCommand(grainCo, first.id(), n("30000"), PaymentChannel.BANK, null, null));
         assertEquals(PaymentProgress.PARTIAL, findOrder.handle(first.id()).paymentStatus());
         recordPayment.handle(new RecordSupplierPaymentCommand(grainCo, first.id(), n("70000"), PaymentChannel.BANK, null, null));
-        assertEquals(PaymentProgress.PAID, findOrder.handle(first.id()).paymentStatus(), "paid plus returned settles the order");
+        assertEquals(PaymentProgress.SETTLED, findOrder.handle(first.id()).paymentStatus(),
+                "a return and payments together settle the order without making it paid");
     }
 
     @Test

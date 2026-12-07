@@ -22,7 +22,10 @@ final class SalesMapper {
     }
 
     private static PaymentProgress progress(Invoice i) {
-        if (i.outstanding().signum() == 0) return i.isFullyReturned() ? PaymentProgress.CREDITED : PaymentProgress.PAID;
+        if (i.outstanding().signum() == 0) {
+            if (i.isFullyReturned()) return PaymentProgress.CREDITED;
+            return i.getCredited().signum() > 0 ? PaymentProgress.SETTLED : PaymentProgress.PAID;
+        }
         return i.getPaid().signum() == 0 ? PaymentProgress.UNPAID : PaymentProgress.PARTIAL;
     }
 
