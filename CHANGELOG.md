@@ -26,6 +26,7 @@ Story IDs (ACC-1, SAL-2, ...) refer to `ERP_Requirements_Team_Kaizen.pdf`.
 - Sign-in page redesigned.
 - Overdue invoices show how many days late they are instead of "Overdue". "Not paid" is no longer shown in red; red is kept for late and negative amounts.
 - The invoice list shows how much is still to collect and how much of it is overdue.
+- Changing a password, your own or someone's from the Users page, ends every session signed in with the old one. `PUT /api/auth/password` now returns a new token for the session that made the change (200 instead of 204), so that session goes on. Sessions opened before this release keep working until the next password change.
 
 ## [1.4.0] - 2026-11-30
 

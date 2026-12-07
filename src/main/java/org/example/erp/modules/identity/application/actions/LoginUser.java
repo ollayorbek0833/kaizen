@@ -50,6 +50,6 @@ public final class LoginUser {
         UserAccount user = found.get();
         attempts.reset(user.getUsername());
         events.publish(new LoginSucceeded(user.getUsername()));
-        return new LoginResultDTO(tokens.issue(user.getUsername()), UserMapper.toDto(user));
+        return new LoginResultDTO(tokens.issue(user.getUsername(), user.getTokenVersion()), UserMapper.toDto(user));
     }
 }

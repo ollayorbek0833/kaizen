@@ -28,12 +28,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class LoginUserTest {
     private static final TokenService TOKENS = new TokenService() {
         @Override
-        public String issue(String username) {
-            return "token-for-" + username;
+        public String issue(String username, int version) {
+            return username + ":" + version;
         }
 
         @Override
-        public Optional<String> usernameFrom(String token) {
+        public Optional<TokenClaims> parse(String token) {
             return Optional.empty();
         }
     };
@@ -43,7 +43,7 @@ class LoginUserTest {
     private final LoginAttempts attempts = new LoginAttempts(Clock.systemUTC());
 
     LoginUserTest() {
-        users.save(UserAccount.restore(5L, "mira", InMemoryUsers.HASHER.hash("right-password"), "Mira", Role.MANAGER, true));
+        users.save(UserAccount.restore(5L, "mira", InMemoryUsers.HASHER.hash("right-password"), "Mira", Role.MANAGER, true, 0));
     }
 
     private LoginUser login(PasswordHasher hasher) {

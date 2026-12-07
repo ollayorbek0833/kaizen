@@ -69,9 +69,9 @@ public class IdentityModuleConfig {
     }
 
     @Bean
-    ChangeOwnPassword changeOwnPassword(UserAccountRepository users, PasswordHasher hasher, IntegrationEventPublisher events, TransactionRunner tx,
-                                        LoginAttempts attempts) {
-        return new ChangeOwnPassword(users, hasher, events, tx, attempts);
+    ChangeOwnPassword changeOwnPassword(UserAccountRepository users, PasswordHasher hasher, TokenService tokens,
+                                        IntegrationEventPublisher events, TransactionRunner tx, LoginAttempts attempts) {
+        return new ChangeOwnPassword(users, hasher, tokens, events, tx, attempts);
     }
 
     /** First CEO account for an empty database; credentials come from the environment, never from code. */
