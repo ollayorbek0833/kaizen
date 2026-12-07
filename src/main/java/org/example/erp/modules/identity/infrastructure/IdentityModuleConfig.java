@@ -31,9 +31,16 @@ public class IdentityModuleConfig {
         return new JwtTokenService(secret, ttlHours);
     }
 
+    /** One counter shared by sign-in and changing a password, so both draw on the same limit. */
     @Bean
-    LoginUser loginUser(UserAccountRepository users, PasswordHasher hasher, TokenService tokens, IntegrationEventPublisher events) {
-        return new LoginUser(users, hasher, tokens, events, new LoginAttempts(Clock.systemUTC()));
+    LoginAttempts loginAttempts() {
+        return new LoginAttempts(Clock.systemUTC());
+    }
+
+    @Bean
+    LoginUser loginUser(UserAccountRepository users, PasswordHasher hasher, TokenService tokens, IntegrationEventPublisher events,
+                        LoginAttempts attempts) {
+        return new LoginUser(users, hasher, tokens, events, attempts);
     }
 
     @Bean
@@ -63,8 +70,8 @@ public class IdentityModuleConfig {
 
     @Bean
     ChangeOwnPassword changeOwnPassword(UserAccountRepository users, PasswordHasher hasher, TokenService tokens,
-                                        IntegrationEventPublisher events, TransactionRunner tx) {
-        return new ChangeOwnPassword(users, hasher, tokens, events, tx);
+                                        IntegrationEventPublisher events, TransactionRunner tx, LoginAttempts attempts) {
+        return new ChangeOwnPassword(users, hasher, tokens, events, tx, attempts);
     }
 
     /** First CEO account for an empty database; credentials come from the environment, never from code. */

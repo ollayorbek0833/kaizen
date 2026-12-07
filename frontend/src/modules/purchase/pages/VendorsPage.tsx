@@ -78,7 +78,7 @@ function SupplierLedgerDialog({ supplier, onClose }: { supplier: SupplierBalance
 
   return (
     <Dialog title={__('Vendor ledger — :name').replace(':name', supplier.name)} onClose={onClose} size="lg">
-      <div className="-mx-5 max-h-[60vh] overflow-y-auto">
+      <div className="-mx-6 max-h-[60vh] overflow-y-auto">
         <ListView rows={rows} columns={columns} rowKey={(r) => `${r.date}-${r.reference}-${r.balance}`} loading={loading} />
       </div>
     </Dialog>

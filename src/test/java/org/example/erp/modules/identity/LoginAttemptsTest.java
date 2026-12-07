@@ -29,7 +29,17 @@ class LoginAttemptsTest {
     private final LoginAttempts attempts = new LoginAttempts(clock);
 
     private void fail(int times) {
-        for (int i = 0; i < times; i++) attempts.recordFailure("aziz");
+        for (int i = 0; i < times; i++) assertTrue(attempts.tryAttempt("aziz"));
+    }
+
+    @Test
+    void aLockedAccountRefusesAttemptsWithoutExtendingTheLock() {
+        fail(5);
+        assertFalse(attempts.tryAttempt("aziz"));
+        clock.advance(Duration.ofMinutes(10));
+        assertFalse(attempts.tryAttempt("aziz"));
+        clock.advance(Duration.ofMinutes(5));
+        assertTrue(attempts.tryAttempt("aziz"));
     }
 
     @Test

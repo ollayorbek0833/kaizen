@@ -78,7 +78,7 @@ export function Many2One({ options, value, onChange, placeholder = __('Search…
         aria-expanded={open}
         aria-controls={listId}
         aria-autocomplete="list"
-        className={`${variant === 'sheet' ? 'o-input' : 'input'} pr-6`}
+        className={`${variant === 'sheet' ? 'o-input' : 'input'} pr-8`}
         value={query}
         placeholder={placeholder}
         required={required}
@@ -102,16 +102,16 @@ export function Many2One({ options, value, onChange, placeholder = __('Search…
         }}
         onKeyDown={onKeyDown}
       />
-      {!disabled && <ChevronDown className="pointer-events-none absolute top-1/2 right-1 h-4 w-4 -translate-y-1/2 text-gray-400" />}
+      {!disabled && <ChevronDown className="pointer-events-none absolute top-1/2 right-2 h-4 w-4 -translate-y-1/2 text-gray-500" />}
       {open && !disabled && (
-        <ul id={listId} role="listbox" className="absolute z-30 mt-1 max-h-64 w-full min-w-56 overflow-y-auto rounded border border-gray-200 bg-white py-1 shadow-lg">
-          {filtered.length === 0 && <li className="px-3 py-1.5 text-gray-500 italic">{__('No records found')}</li>}
+        <ul id={listId} role="listbox" className="absolute z-30 mt-1 max-h-64 w-full min-w-56 overflow-y-auto rounded-lg border border-gray-300 bg-white py-1 shadow-lg">
+          {filtered.length === 0 && <li className="px-3 py-2 text-gray-500">{__('No records found')}</li>}
           {filtered.map((o, i) => (
             <li
               key={o.value}
               role="option"
               aria-selected={o.value === value}
-              className={`flex cursor-pointer items-center justify-between gap-3 px-3 py-1.5 ${i === active ? 'bg-brand-light' : ''} ${o.value === value ? 'font-medium' : ''}`}
+              className={`flex cursor-pointer items-center justify-between gap-3 px-3 py-2 ${i === active ? 'bg-brand-light' : ''} ${o.value === value ? 'font-semibold' : ''}`}
               onMouseEnter={() => setActive(i)}
               onMouseDown={(e) => {
                 e.preventDefault();

@@ -10,6 +10,24 @@ Story IDs (ACC-1, SAL-2, ...) refer to `ERP_Requirements_Team_Kaizen.pdf`.
 
 ## [Unreleased]
 
+### Added
+
+- Home dashboard as the first screen after login: cash and bank, what customers owe split by age, what is owed to vendors, revenue against expenses for six months, and a list of what needs attention (overdue invoices, low stock, purchase orders waiting for receipt, whether the books balance).
+- Filters on every list are shown as buttons with counts, with "All" to clear them.
+- A list can be opened with filters already switched on through the address, for example `/sales/invoices?filter=overdue`. Home uses this for its links.
+- Lists can be used with the keyboard: rows open with Enter, and sort headers and group rows are buttons. Dialogs keep focus inside while open and return it on close.
+- Automated frontend tests (Vitest), run in CI.
+- An account is locked for 15 minutes after five wrong passwords in a row. Wrong current passwords in "Change password" count too, so a signed-in session can't be used to guess the password. At sign-in the person sees the usual "Invalid username or password" and the audit log records the attempt with the reason "locked"; "Change password" says "Too many wrong passwords. Try again in 15 minutes." Attempts are counted before the password is checked, so requests sent at the same moment can't get past the limit. The count is kept in memory, so restarting the backend clears it.
+
+### Changed
+
+- New look across the whole app, called Ledger: a green palette, the Onest typeface (bundled with the app, no external font request), striped lists and a double rule above totals.
+- Navigation moved from the top bar and app launcher to a sidebar. On small screens it opens as a drawer. The user menu, with "Change password" and "Log out", is now at the foot of the sidebar.
+- Sign-in page redesigned.
+- Overdue invoices show how many days late they are instead of "Overdue". "Not paid" is no longer shown in red; red is kept for late and negative amounts.
+- The invoice list shows how much is still to collect and how much of it is overdue.
+- Changing a password, your own or someone's from the Users page, ends every session signed in with the old one. `PUT /api/auth/password` now returns a new token for the session that made the change (200 instead of 204), so that session goes on. Sessions opened before this release keep working until the next password change.
+
 ## [1.4.0] - 2026-11-30
 
 ### Added
@@ -140,8 +158,6 @@ First production release.
 
 [Unreleased]: https://github.com/ollayorbek0833/kaizen/compare/v1.4.0...HEAD
 [1.4.0]: https://github.com/ollayorbek0833/kaizen/compare/v1.3.0...v1.4.0
-[Unreleased]: https://github.com/ollayorbek0833/kaizen/compare/v1.5.0...HEAD
-[1.5.0]: https://github.com/ollayorbek0833/kaizen/compare/v1.4.0...v1.5.0
 [1.3.0]: https://github.com/ollayorbek0833/kaizen/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ollayorbek0833/kaizen/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/ollayorbek0833/kaizen/compare/v1.1.0...v1.1.1

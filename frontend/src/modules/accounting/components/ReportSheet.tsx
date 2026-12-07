@@ -7,9 +7,9 @@ import { PERIOD_PRESETS, type DateRange, type PeriodPreset } from '../periods';
 /** Printable page of a financial report: title and period on top, the statement below. */
 export function ReportSheet({ title, subtitle, loading, children }: { title: string; subtitle: string; loading?: boolean; children: ReactNode }) {
   return (
-    <div className="o-sheet card mx-auto max-w-4xl p-0">
+    <div className="o-sheet card max-w-4xl p-0">
       <header className="border-b border-gray-200 px-6 py-4">
-        <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
+        <h1 className="text-xl font-bold tracking-[-0.01em] text-gray-900">{title}</h1>
         <p className="text-gray-500">{subtitle}</p>
       </header>
       <div className={loading ? 'opacity-50' : ''}>{children}</div>
@@ -31,7 +31,7 @@ export interface StatementSection {
   total: { label: string; amount: number };
 }
 
-/** Odoo-style statement: section headers, indented account lines, a total per section and bold results at the end. */
+/** A financial statement: section headers, indented account lines, a total per section and bold results at the end. */
 export function StatementTable({ sections, results }: { sections: readonly StatementSection[]; results: readonly { label: string; amount: number }[] }) {
   return (
     <table className="w-full">
@@ -44,8 +44,8 @@ export function StatementTable({ sections, results }: { sections: readonly State
       <tbody>
         {sections.map((s) => (
           <Fragment key={s.title}>
-            <tr className="border-t border-gray-200 bg-gray-50">
-              <td className="td font-semibold tracking-wide text-gray-700 uppercase" colSpan={2}>{s.title}</td>
+            <tr className="border-t border-gray-200 bg-gray-100">
+              <td className="td font-semibold text-gray-900" colSpan={2}>{s.title}</td>
             </tr>
             {s.rows.length === 0 && (
               <tr><td className="td pl-10 text-gray-400 italic" colSpan={2}>{s.empty ?? __('Nothing to report')}</td></tr>
@@ -68,9 +68,9 @@ export function StatementTable({ sections, results }: { sections: readonly State
       </tbody>
       <tfoot>
         {results.map((r) => (
-          <tr key={r.label} className="border-t-2 border-gray-400 text-base font-bold">
-            <td className="td py-2">{r.label}</td>
-            <td className={`td py-2 text-right tabular-nums ${r.amount < 0 ? 'text-red-600' : ''}`}>{money(r.amount)}</td>
+          <tr key={r.label} className="text-base font-bold">
+            <td className="td rule-double py-2.5">{r.label}</td>
+            <td className={`td rule-double py-2.5 text-right tabular-nums ${r.amount < 0 ? 'text-red-600' : ''}`}>{money(r.amount)}</td>
           </tr>
         ))}
       </tfoot>
@@ -93,7 +93,7 @@ export function statementSheet(name: string, sections: readonly StatementSection
 /** From/to dates with quick period presets; hidden when printing. */
 export function DateRangeFilter({ value, onChange }: { value: DateRange; onChange: (range: DateRange) => void }) {
   return (
-    <div className="card no-print mx-auto flex max-w-4xl flex-wrap items-end gap-3">
+    <div className="card no-print flex max-w-4xl flex-wrap items-end gap-3">
       <div>
         <label className="label" htmlFor="report-from">{__('From')}</label>
         <input id="report-from" type="date" className="input" value={value.from} max={value.to} onChange={(e) => onChange({ ...value, from: e.target.value })} />

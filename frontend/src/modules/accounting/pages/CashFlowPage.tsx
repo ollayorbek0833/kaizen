@@ -89,11 +89,11 @@ export function CashFlowPage() {
   return (
     <>
       <ControlPanel breadcrumbs={[{ label: __('Cash flow') }]} printTitle={false} exportData={exportData} />
-      <div className="space-y-4 p-4">
+      <div className="space-y-4 px-4 pb-10 lg:px-9">
         <DateRangeFilter value={range} onChange={setRange} />
-        {error && <p className="no-print mx-auto max-w-4xl text-red-600">{error}</p>}
+        {error && <p className="no-print max-w-4xl text-red-600">{error}</p>}
         {data && (
-          <div className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-4">
+          <div className="grid max-w-4xl gap-3 sm:grid-cols-4">
             <StatCard label={__('Opening balance')} value={money(data.opening)} />
             <StatCard label={__('Cash in')} value={money(data.inflow)} tone="success" />
             <StatCard label={__('Cash out')} value={money(data.outflow)} tone="danger" />
@@ -146,7 +146,7 @@ export function CashFlowPage() {
         </ReportSheet>
 
         {data && (
-          <div className="card mx-auto max-w-4xl p-0">
+          <div className="card max-w-4xl p-0">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-2.5">
               <h2 className="font-semibold">{__('Breakdown')}</h2>
               <div className="no-print flex overflow-hidden rounded border border-gray-300 text-sm">

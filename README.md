@@ -1,6 +1,6 @@
 # ERP
 
-ERP system built by Team Kaizen. It covers accounting (with period lock), sales (with credit notes and receivables aging), purchasing (with vendor returns), inventory (with low-stock alerts), partners and user login with roles. The UI follows Odoo's look and workflow: app launcher, list/kanban views with search, filters and grouping, and form sheets with status bars. The planned scope is in `ERP_Requirements_Team_Kaizen.pdf`, and the sprint plan is in [`docs/sprint-1-2-plan.md`](docs/sprint-1-2-plan.md).
+ERP system built by Team Kaizen. It covers accounting (with period lock), sales (with credit notes and receivables aging), purchasing (with vendor returns), inventory (with low-stock alerts), partners and user login with roles. The UI has its own look, called Ledger: a sidebar of apps, a home dashboard (cash, receivables by age, payables, revenue against expenses and what needs attention), list/kanban views with search, filters and grouping, and form sheets with status bars. The design is described in [`docs/design/2026-12-01-ledger-redesign.md`](docs/design/2026-12-01-ledger-redesign.md). The planned scope is in `ERP_Requirements_Team_Kaizen.pdf`, and the sprint plan is in [`docs/sprint-1-2-plan.md`](docs/sprint-1-2-plan.md).
 
 ## Tech stack
 

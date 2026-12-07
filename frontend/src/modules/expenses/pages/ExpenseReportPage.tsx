@@ -32,7 +32,7 @@ export function ExpenseReportPage() {
         breadcrumbs={[{ label: __('Expenses and income by category') }]}
         actions={<button className="btn-secondary" onClick={() => window.print()}><Printer className="h-4 w-4" />{__('Print')}</button>}
       />
-      <div className="mx-auto max-w-7xl space-y-4 p-4">
+      <div className="max-w-7xl space-y-4 px-4 pb-10 lg:px-9">
         <div className="no-print card grid gap-3 sm:grid-cols-4">
           <div>
             <label className="label" htmlFor="er-from">{__('From')}</label>

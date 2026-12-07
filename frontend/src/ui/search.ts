@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 export interface FilterDef<T> {
   key: string;
@@ -33,13 +34,31 @@ export interface SearchState<T> {
   setGroupBy: (key: string | null) => void;
   clear: () => void;
   results: T[];
+  /** Number of rows before the search text and filters are applied. */
+  total: number;
+  /** For each filter, how many of all the rows pass it on its own. */
+  counts: Record<string, number>;
 }
+
+export const filterCounts = <T>(rows: readonly T[], filters: readonly FilterDef<T>[]): Record<string, number> =>
+  Object.fromEntries(filters.map((f) => [f.key, rows.filter(f.test).length]));
+
+/**
+ * Filters to switch on when a list opens. A `?filter=a,b` in the address replaces the list's own defaults, so a link
+ * from another page shows exactly the records it promised; keys the list does not have are ignored.
+ */
+export const filtersFromParam = <T>(param: string | null, filters: readonly FilterDef<T>[], defaults: readonly string[]): readonly string[] => {
+  if (param === null) return defaults;
+  const wanted = param.split(',').map((key) => key.trim());
+  return filters.map((f) => f.key).filter((key) => wanted.includes(key)).sort((a, b) => wanted.indexOf(a) - wanted.indexOf(b));
+};
 
 export function useSearch<T>(rows: readonly T[], config: SearchConfig<T>): SearchState<T> {
   const [query, setQuery] = useState('');
-  const [active, setActive] = useState<readonly string[]>(config.defaultFilters ?? []);
-  const [groupKey, setGroupKey] = useState<string | null>(null);
   const filters = config.filters ?? [];
+  const [params] = useSearchParams();
+  const [active, setActive] = useState<readonly string[]>(() => filtersFromParam(params.get('filter'), filters, config.defaultFilters ?? []));
+  const [groupKey, setGroupKey] = useState<string | null>(null);
   const groupBys = config.groupBys ?? [];
 
   const selected = filters.filter((f) => active.includes(f.key));
@@ -68,5 +87,7 @@ export function useSearch<T>(rows: readonly T[], config: SearchConfig<T>): Searc
       setGroupKey(null);
     },
     results,
+    total: rows.length,
+    counts: filterCounts(rows, filters),
   };
 }

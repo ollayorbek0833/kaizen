@@ -78,7 +78,7 @@ function CustomerLedgerDialog({ customer, onClose }: { customer: CustomerBalance
 
   return (
     <Dialog title={__('Customer ledger — :name').replace(':name', customer.name)} onClose={onClose} size="lg">
-      <div className="-mx-5 max-h-[60vh] overflow-y-auto">
+      <div className="-mx-6 max-h-[60vh] overflow-y-auto">
         <ListView rows={rows} columns={columns} rowKey={(r) => `${r.date}-${r.reference}-${r.balance}`} loading={loading} />
       </div>
     </Dialog>

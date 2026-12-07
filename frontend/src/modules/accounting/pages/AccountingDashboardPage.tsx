@@ -81,10 +81,10 @@ export function AccountingDashboardPage() {
 
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-semibold text-gray-700">{__('Performance')}</h2>
-            <div className="flex overflow-hidden rounded border border-gray-300 text-sm">
+            <h2 className="text-base font-bold tracking-[-0.01em]">{__('Performance')}</h2>
+            <div className="flex gap-2">
               {(Object.keys(PERIODS) as Period[]).map((p) => (
-                <button key={p} type="button" aria-pressed={p === period} onClick={() => setPeriod(p)} className={`px-3 py-1 ${p === period ? 'bg-brand text-white' : 'bg-white hover:bg-gray-50'}`}>
+                <button key={p} type="button" aria-pressed={p === period} onClick={() => setPeriod(p)} className={`pill ${p === period ? 'pill-on' : ''}`}>
                   {PERIODS[p].label}
                 </button>
               ))}
@@ -106,7 +106,7 @@ export function AccountingDashboardPage() {
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="card p-0 lg:col-span-2">
             <div className="flex items-center justify-between border-b border-gray-200 px-4 py-2.5">
-              <h2 className="font-semibold">{__('Recent journal entries')}</h2>
+              <h2 className="text-base font-bold tracking-[-0.01em]">{__('Recent journal entries')}</h2>
               <Link to={route('accounting.journal')} className="btn-link">{__('View all')}</Link>
             </div>
             {recent.length === 0 ? (
@@ -130,7 +130,7 @@ export function AccountingDashboardPage() {
 
           <div className="space-y-4">
             <div className="card">
-              <h2 className="mb-2 font-semibold">{__('Ledger health')}</h2>
+              <h2 className="mb-2 text-base font-bold tracking-[-0.01em]">{__('Ledger health')}</h2>
               <p className="flex items-center justify-between text-sm">
                 {__('Trial balance')}
                 <Badge tone={balanced ? 'green' : 'red'}>{balanced ? __('Balanced') : __('Not balanced')}</Badge>
@@ -141,7 +141,7 @@ export function AccountingDashboardPage() {
               </p>
             </div>
             <div className="card">
-              <h2 className="mb-2 font-semibold">{__('Shortcuts')}</h2>
+              <h2 className="mb-2 text-base font-bold tracking-[-0.01em]">{__('Shortcuts')}</h2>
               <ul className="space-y-1">
                 {QUICK_LINKS.map((l) => (
                   <li key={l.name}>

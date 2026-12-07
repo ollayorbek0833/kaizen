@@ -14,7 +14,7 @@ import { salesApi } from '../api';
 import { CreditNoteDialog } from '../components/CreditNoteDialog';
 import { RegisterPaymentDialog } from '../components/RegisterPaymentDialog';
 import { CHANNEL_LABEL, STATUS } from '../labels';
-import { isOverdue } from '../overdue';
+import { isOverdue, lateLabel } from '../overdue';
 import { PaymentProgress, type Invoice, type ProductOption } from '../types';
 
 type Stage = 'draft' | 'posted';
@@ -222,7 +222,7 @@ function ExistingInvoice({ id }: { id: number }) {
             <Field label={__('Due date')}>
               <span className="inline-flex items-center gap-2">
                 {formatDate(invoice.dueDate)}
-                {isOverdue(invoice) && <Badge tone="red">{__('Overdue')}</Badge>}
+                {isOverdue(invoice) && <Badge tone="red">{lateLabel(invoice)}</Badge>}
               </span>
             </Field>
             <Field label={__('Payment status')}><Badge tone={STATUS[invoice.status].tone}>{STATUS[invoice.status].label}</Badge></Field>
