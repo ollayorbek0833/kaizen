@@ -12,26 +12,33 @@ import org.example.erp.platform.TransactionRunner;
 
 /**
  * A wrong current password is a business-rule error (400), not an authentication failure (401): the caller is
- * signed in, and a 401 would make the frontend log them out.
+ * signed in, and a 401 would make the frontend log them out. Wrong current passwords count against the same limit
+ * as sign-in, so a signed-in session can't be used to guess the password.
  */
 public final class ChangeOwnPassword {
     private final UserAccountRepository users;
     private final PasswordHasher hasher;
     private final IntegrationEventPublisher events;
     private final TransactionRunner tx;
+    private final LoginAttempts attempts;
 
-    public ChangeOwnPassword(UserAccountRepository users, PasswordHasher hasher, IntegrationEventPublisher events, TransactionRunner tx) {
+    public ChangeOwnPassword(UserAccountRepository users, PasswordHasher hasher, IntegrationEventPublisher events, TransactionRunner tx,
+                             LoginAttempts attempts) {
         this.users = users;
         this.hasher = hasher;
         this.events = events;
         this.tx = tx;
+        this.attempts = attempts;
     }
 
     public void handle(ChangeOwnPasswordCommand c) {
         tx.run(() -> {
             UserAccount user = users.findByUsername(c.username()).orElseThrow(() -> new NotFoundException("User not found"));
+            if (!attempts.tryAttempt(user.getUsername()))
+                throw new BusinessRuleException("Too many wrong passwords. Try again in " + LoginAttempts.LOCK_TIME.toMinutes() + " minutes.");
             if (!hasher.matches(c.currentPassword(), user.getPasswordHash()))
                 throw new BusinessRuleException("Current password is incorrect");
+            attempts.reset(user.getUsername());
             if (c.newPassword().equals(c.currentPassword()))
                 throw new BusinessRuleException("New password must be different from the current one");
             user.changePasswordHash(hasher.hash(c.newPassword()));

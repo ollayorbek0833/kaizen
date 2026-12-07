@@ -1,40 +1,28 @@
 package org.example.erp.modules.identity.application;
 
 import org.example.erp.modules.identity.application.actions.ChangeOwnPassword;
+import org.example.erp.modules.identity.application.actions.LoginAttempts;
 import org.example.erp.modules.identity.application.commands.ChangeOwnPasswordCommand;
 import org.example.erp.modules.identity.application.contracts.PasswordHasher;
 import org.example.erp.modules.identity.application.events.PasswordChanged;
 import org.example.erp.modules.identity.domain.Role;
 import org.example.erp.modules.identity.domain.UserAccount;
-import org.example.erp.modules.identity.domain.UserAccountRepository;
 import org.example.erp.platform.BusinessRuleException;
 import org.example.erp.platform.IntegrationEvent;
 import org.example.erp.platform.NotFoundException;
 import org.example.erp.platform.TransactionRunner;
 import org.junit.jupiter.api.Test;
 
+import java.time.Clock;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.function.Supplier;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ChangeOwnPasswordTest {
-    /** "Hashes" by prefixing, so the test can see which password is stored. */
-    private static final PasswordHasher HASHER = new PasswordHasher() {
-        @Override
-        public String hash(String raw) {
-            return "hashed:" + raw;
-        }
-
-        @Override
-        public boolean matches(String raw, String hash) {
-            return hash.equals(hash(raw));
-        }
-    };
+    private static final PasswordHasher HASHER = InMemoryUsers.HASHER;
 
     private static final TransactionRunner NO_TX = new TransactionRunner() {
         @Override
@@ -45,7 +33,8 @@ class ChangeOwnPasswordTest {
 
     private final InMemoryUsers users = new InMemoryUsers();
     private final List<IntegrationEvent> published = new ArrayList<>();
-    private final ChangeOwnPassword change = new ChangeOwnPassword(users, HASHER, published::add, NO_TX);
+    private final LoginAttempts attempts = new LoginAttempts(Clock.systemUTC());
+    private final ChangeOwnPassword change = new ChangeOwnPassword(users, HASHER, published::add, NO_TX, attempts);
 
     ChangeOwnPasswordTest() {
         users.save(UserAccount.restore(5L, "mira", HASHER.hash("old-password"), "Mira", Role.MANAGER, true));
@@ -87,38 +76,34 @@ class ChangeOwnPasswordTest {
         assertThrows(NotFoundException.class, () -> change.handle(new ChangeOwnPasswordCommand("ghost", "old-password", "new-password")));
     }
 
-    private static final class InMemoryUsers implements UserAccountRepository {
-        private final Map<String, UserAccount> byUsername = new HashMap<>();
+    /** Wrong current passwords count against the same limit as sign-in, so a session can't be used to guess. */
+    @Test
+    void fiveWrongCurrentPasswordsLockTheAccountHereAndAtSignIn() {
+        guessWrong(LoginAttempts.MAX_FAILURES);
 
-        @Override
-        public Optional<UserAccount> findById(long id) {
-            return byUsername.values().stream().filter(u -> u.getId() == id).findFirst();
-        }
+        BusinessRuleException e = assertThrows(BusinessRuleException.class,
+                () -> change.handle(new ChangeOwnPasswordCommand("mira", "old-password", "new-password")));
 
-        @Override
-        public Optional<UserAccount> findByUsername(String username) {
-            return Optional.ofNullable(byUsername.get(username));
-        }
+        assertEquals("Too many wrong passwords. Try again in 15 minutes.", e.getMessage());
+        assertEquals("hashed:old-password", users.findByUsername("mira").orElseThrow().getPasswordHash());
+        assertTrue(attempts.isLocked("mira"));
+    }
 
-        @Override
-        public boolean existsByUsername(String username) {
-            return byUsername.containsKey(username);
-        }
+    @Test
+    void theRightCurrentPasswordClearsTheCount() {
+        guessWrong(LoginAttempts.MAX_FAILURES - 1);
+        change.handle(new ChangeOwnPasswordCommand("mira", "old-password", "new-password"));
 
-        @Override
-        public List<UserAccount> findAll() {
-            return List.copyOf(byUsername.values());
-        }
+        guessWrong(1);
 
-        @Override
-        public long count() {
-            return byUsername.size();
-        }
+        assertFalse(attempts.isLocked("mira"));
+    }
 
-        @Override
-        public UserAccount save(UserAccount user) {
-            byUsername.put(user.getUsername(), user);
-            return user;
+    private void guessWrong(int times) {
+        for (int i = 0; i < times; i++) {
+            BusinessRuleException e = assertThrows(BusinessRuleException.class,
+                    () -> change.handle(new ChangeOwnPasswordCommand("mira", "guess", "another-password")));
+            assertEquals("Current password is incorrect", e.getMessage());
         }
     }
 }

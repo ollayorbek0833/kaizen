@@ -17,7 +17,7 @@ Story IDs (ACC-1, SAL-2, ...) refer to `ERP_Requirements_Team_Kaizen.pdf`.
 - A list can be opened with filters already switched on through the address, for example `/sales/invoices?filter=overdue`. Home uses this for its links.
 - Lists can be used with the keyboard: rows open with Enter, and sort headers and group rows are buttons. Dialogs keep focus inside while open and return it on close.
 - Automated frontend tests (Vitest), run in CI.
-- An account is locked for 15 minutes after five wrong passwords in a row. The person signing in sees the usual "Invalid username or password"; the audit log records the attempt with the reason "locked". The count is kept in memory, so restarting the backend clears it.
+- An account is locked for 15 minutes after five wrong passwords in a row. Wrong current passwords in "Change password" count too, so a signed-in session can't be used to guess the password. At sign-in the person sees the usual "Invalid username or password" and the audit log records the attempt with the reason "locked"; "Change password" says "Too many wrong passwords. Try again in 15 minutes." Attempts are counted before the password is checked, so requests sent at the same moment can't get past the limit. The count is kept in memory, so restarting the backend clears it.
 
 ### Changed
 

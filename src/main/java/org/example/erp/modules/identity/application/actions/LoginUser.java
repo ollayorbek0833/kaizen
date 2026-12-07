@@ -40,11 +40,10 @@ public final class LoginUser {
         Optional<UserAccount> found = users.findByUsername(name);
         String failure = found.isEmpty() ? LoginFailed.UNKNOWN_USER
                 : !found.get().isActive() ? LoginFailed.INACTIVE_USER
-                : attempts.isLocked(found.get().getUsername()) ? LoginFailed.LOCKED
+                : !attempts.tryAttempt(found.get().getUsername()) ? LoginFailed.LOCKED
                 : !hasher.matches(password, found.get().getPasswordHash()) ? LoginFailed.WRONG_PASSWORD
                 : null;
         if (failure != null) {
-            if (LoginFailed.WRONG_PASSWORD.equals(failure)) attempts.recordFailure(found.get().getUsername());
             events.publish(new LoginFailed(name.length() > MAX_USERNAME ? name.substring(0, MAX_USERNAME) : name, failure));
             throw new AuthenticationFailedException("Invalid username or password");
         }
